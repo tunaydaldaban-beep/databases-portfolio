@@ -15,6 +15,7 @@ Exploration plan: use CNC telemetry to investigate vibration alarms and verify A
 
 ## Evidence and links
 
+- [Additional experiments and exports](../Module01/README.md)
 - [Original learning goals](learning-goals.md)
 - [Discovery answers](discovery.md)
 - [Environment check](uv-check-output.txt)
@@ -28,7 +29,7 @@ Exploration plan: use CNC telemetry to investigate vibration alarms and verify A
 - [Personal reflection](../Reflections/ref01.md)
 - [Course syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
 - [Course module index](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/00-index.md)
-- [Pod mate portfolio — İsa Babayev](https://github.com/isa-babayev-ibabayev/databases-portfolio)
+- [Pod mate portfolio — Isa Babayev](https://github.com/isa-babayev-ibabayev/databases-portfolio)
 
 ## Who are you?
 
@@ -40,9 +41,9 @@ My goal is to become more confident storing and analyzing machine data and check
 
 ## Pod collaboration
 
-Members: Tunay Daldaban and İsa Babayev.
+Members: Tunay Daldaban and Isa Babayev.
 
-We met over Zoom, shared our understanding of the tasks and agreed on a plan for approaching the module. Most of the work is individual, and we each maintain our own portfolio. İsa progressed a little faster, but we were at similar stages.
+We met over Zoom, shared our understanding of the tasks and agreed on a plan for approaching the module. Most of the work is individual, and we each maintain our own portfolio. Isa progressed a little faster, but we were at similar stages.
 
 Our collaboration focused on discussing concepts and planning our work.
 

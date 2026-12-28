@@ -1,19 +1,16 @@
-Here are all the reflections, one for each class session.
-Make sure you plan some time (<10min) on the day of the session
-to remember interesting points of the session.
+# Engineering log
 
-They will be named ref01.md to refnn.md
+Each entry links a decision to a result that can be checked in the portfolio.
 
-As a reminder, we expect the following in a reflection:
+| Entry | Key decision |
+|---|---|
+| [01 · Local-first databases](ref01.md) | Verify the SQL boundary independently. |
+| [02 · Data contracts](ref02.md) | Distinguish the diagram from enforced rules. |
+| [03 · Query plans](ref03.md) | Check an index on both broad and selective queries. |
+| [04 · Replays](ref04.md) | Count side effects as well as readings. |
+| [05 · Normalization](ref05.md) | Compare update effort against read performance. |
+| [06a · Analytics](ref06a.md) | Verify aggregates before timing two engines. |
+| [06b · Concurrency](ref06b.md) | Decide which store owns each workload. |
+| [07 · Staffing](ref07.md) | Keep missing outcomes visible. |
 
-- What is your take-away, what do you want to remember, what would be your advice?
-  Take-away can be small summary, but better outstanding points.
-- What was good?
-- What was difficult, where did you struggle?
-- Was there any good/fun “struggling”/exploration?
-  Any show stoppers – anything where you should reach out to peers or instructors? 
-- How was your interaction with peers/instructors?
-- Help and extra work
-  - Who helped you, gave feedback, was it valuable?
-  - Who did you help, gave feedback to?
-  - Did you present, implement, made a PR, or fix something that was crucial for the class in itself?
+[Back to the portfolio](../README.md)

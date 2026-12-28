@@ -1,6 +1,6 @@
 # Module 03 — LLM-Assisted SQL & Query Profiling
 
-[← Portfolio](../README.md) · [Feedback walkthrough](../FEEDBACK-GUIDE.md)
+[← Portfolio](../README.md) · [Peer feedback](../PEER-REVIEW.md)
 
 ## Status
 
@@ -8,7 +8,7 @@ The technical tasks were completed and verified locally on my Windows computer. 
 
 My relational-algebra practice is recorded, including guided examples, my own attempt on a new condition, and feedback correcting the numeric literal.
 
-I discussed the module with İsa. A detailed peer comparison of SQLite versions and query plans is still pending.
+I discussed the module with Isa. The [comparison of our published plans](comparison.md) records what changed across the two SQLite versions.
 
 ## Start here: one claim, one proof
 
@@ -112,9 +112,9 @@ The full practice record and explanation are in [SQL notes](sql-notes.md#relatio
 
 ## Peer discussion and remaining activities
 
-I discussed the module with İsa. We both found organizing the work and finding small mistakes challenging.
+I discussed the module with Isa. We both found organizing the work and finding small mistakes challenging.
 
-This was a general discussion. The following activities are still pending:
+The comparison uses the published reports. Two live activities remain undocumented.
 
 - A detailed comparison of SQLite versions and query plans with another pod.
 - Curiosity swaps and recorded feedback.

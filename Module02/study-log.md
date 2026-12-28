@@ -87,13 +87,13 @@ This module helped me understand why software needs clear instructions and expli
 
 I ran the audit and all 25 automated tests on my Windows computer, followed by the optional EER checks. All completed successfully. I used the prepared module materials and ChatGPT's explanations to support my work.
 
-I also had a brief discussion with İsa Babayev about the module. We shared similar impressions about the difficulty of expressing instructions clearly, but we did not review every query or diagram together.
+I also had a brief discussion with Isa Babayev about the module. We shared similar impressions about the difficulty of expressing instructions clearly, but we did not review every query or diagram together.
 
 I reviewed both sourced ER examples and added my takeaways above. The Discord image share is complete. Discussion took place within our two-person pod (Tunay Daldaban and Isa Babayev). No neighboring pod was available, so the cross-pod activity was not performed.
 
 ## Agreed learning (pod discussion)
 
-Participants: Tunay Daldaban and İsa Babayev.
+Participants: Tunay Daldaban and Isa Babayev.
 
 We discussed how diagrams help us understand the connections within a system. We initially compared them to a machine that guides us towards an output. After further clarification, I understood that an ER diagram describes relationships between data rather than the sequence of steps used to produce an output.
 

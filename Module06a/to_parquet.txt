@@ -1,0 +1,2 @@
+parquet rows: 2000000
+parquet MB  : 2.32

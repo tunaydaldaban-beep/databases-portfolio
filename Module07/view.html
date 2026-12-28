@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShiftScope | NYC departures</title>
+<style>
+:root{color-scheme:light;--ink:#132f3c;--teal:#08776f;--line:#dce6e7;--muted:#48616e}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f6;color:var(--ink);font:16px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:auto;padding:0 34px}
+header{background:#102f3d;color:white}
+header .wrap,.bar,.summary,.volume,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .wrap{height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.7px}
+.tag,label,th{font-weight:680;font-size:12px;letter-spacing:.075em}
+header .tag{color:#bceee6}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;line-height:1.16;margin:28px 0 22px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+label,th{color:var(--muted)}
+select,button{font:600 15px system-ui;background:white;border:1px solid #b9ccce;border-radius:7px;cursor:pointer}
+select{display:block;width:100%;padding:11px 10px;margin-top:6px;color:var(--ink)}
+button{padding:8px 13px;color:var(--teal);font-size:14px}
+button:hover{background:#f1fbf9}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #14a593;outline-offset:3px}
+article{background:#15465a;color:white;border-radius:14px;padding:24px 28px;margin:20px 0}
+.summary{gap:32px;justify-content:flex-start}
+.choice{flex:0 0 42%}
+.choice strong{display:block;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;color:#94f2d6;line-height:1.2;margin:6px 0 2px}
+.details{border-left:1px solid #508091;padding-left:30px;line-height:1.6}
+.details p+p{color:#d4e5ec;font-size:15px;margin-top:5px}
+section{background:white;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.bar{padding:20px 24px;flex-wrap:wrap}
+h2{font-size:21px;letter-spacing:-.03em}
+.tools{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:13px 12px;border-top:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.05em;background:#f6f9fa}
+td:first-child,th:first-child{text-align:left;padding-left:24px}
+td:last-child,th:last-child{padding-right:24px}
+td:nth-child(2){width:32%}
+tbody tr:first-child{background:#e4f7f1;color:#064f49;font-weight:700}
+tbody tr:hover{background:#f1f8f9}
+.volume{gap:12px}
+.track{position:relative;flex:1;border-radius:3px;background:#e7eef0;height:10px;overflow:hidden}
+.fill{display:block;background:#13877b;height:100%;border-radius:inherit}
+.volume span{min-width:34px;text-align:right}
+footer{font-size:14px;color:var(--muted);padding:18px 3px 30px;line-height:1.6}
+footer p+p{margin-top:8px}
+@media(max-width:820px){
+ .wrap{padding:0 20px}.summary{gap:18px}.details{padding-left:18px}
+ th,td{padding:12px 6px}td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padding-right:12px}
+ td:nth-child(2){width:25%}.bar{padding:16px 12px}label{font-size:11px;letter-spacing:.035em}
+}
+@media(max-width:680px){
+ .wrap{padding:0 14px}.brand{font-size:19px}header .tag{font-size:10px;letter-spacing:.03em}header .wrap{height:54px}
+ h1{margin:20px 0 17px}.filters{grid-template-columns:1.2fr 1fr;gap:12px 8px}
+ label:last-child{grid-column:1/-1}select{padding:9px 5px;font-size:14px}
+ article{padding:18px;margin:16px 0}.summary{display:block}.choice strong{font-size:36px}
+ .details{border:0;padding:10px 0 0;font-size:15px}.details p+p{font-size:14px}
+ h2{font-size:18px}.tools{width:100%}
+ .bar{gap:8px}.optional{display:none}td{font-size:14px}th{font-size:10px;letter-spacing:.01em}
+ td:nth-child(2){width:35%}.volume{gap:4px}.volume span{min-width:26px}
+ footer{font-size:13px}
+}
+@media print{button,.filters{display:none}body{background:white}article,header{print-color-adjust:exact}td{padding-block:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<b class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="#91efd7" aria-hidden="true"><path d="M21.6 2.4C20.6 1.4 19 2 18 3l-5 5-9-2-1.7 1.7 7.1 3.9-4.6 5-3-.4-1.2 1.2 3.8 2.2 2.2 3.8 1.2-1.2-.4-3 5-4.6 3.9 7.1L18 20l-2-9 5-5c1-1 1.6-2.6.6-3.6Z"/></svg>ShiftScope</b>
+<span class="tag">NYC DEPARTURES &nbsp; / &nbsp; 2013</span>
+</div></header>
+<main class="wrap">
+<h1>When does the desk need backup?</h1>
+<div class="filters">
+<label>AIRPORT<select id="airport">
+<option value="EWR">EWR · Newark</option><option value="JFK">JFK · Kennedy</option><option value="LGA">LGA · LaGuardia</option>
+</select></label>
+<label>MONTH<select id="month"></select></label>
+<label>MINIMUM OBSERVATIONS PER HOUR<select id="floor">
+<option value="1">1</option><option selected value="100">100</option><option value="500">500</option><option value="1000">1,000</option>
+</select></label>
+</div>
+<article aria-live="polite" id="call"></article>
+<section aria-labelledby="heading">
+<div class="bar">
+<h2 id="heading">Delayed flights by scheduled hour</h2>
+<div class="tools"><span id="count"></span><button type="button" id="export">Export CSV</button></div>
+</div>
+<table aria-label="Departures ranked by number of flights at least 15 minutes late">
+<thead><tr><th scope="col">LOCAL TIME</th><th scope="col">15+ MIN LATE</th><th scope="col">LATE %</th><th scope="col">KNOWN</th><th class="optional" scope="col">UNKNOWN</th><th class="optional" scope="col">SCHEDULED</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</section>
+<footer>
+<p><b>How to read the table.</b> Each row combines one scheduled hour across the whole month, in New York time. The ranking counts flights that left at least 15 minutes late. The percentage and minimum observations filter use only flights with a recorded departure delay, including early and on-time departures.</p>
+<p>The desk has one extra agent. Disrupted flights are a proxy for workload. Passenger counts and queue lengths are unavailable. This is a historical exercise using 336,776 scheduled flights from nycflights13.</p>
+</footer>
+</main>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+const months='January February March April May June July August September October November December'.split(' ');
+months.forEach((name,i)=>el('month').add(new Option(name,i+1)));
+el('month').value='7';
+const hour=h=>String(h%24).padStart(2,'0')+':00';
+function selected(){
+  const key=el('airport').value+'-'+el('month').value;
+  return data[key].filter(row=>row[2]>=Number(el('floor').value));
+}
+function render(){
+  const a=selected();
+  const airport=el('airport').value;
+  const month=months[Number(el('month').value)-1];
+  el('rows').replaceChildren();
+  el('count').textContent=a.length+(a.length===1?' hour':' hours');
+  el('export').disabled=!a.length;
+  if(!a.length){
+    el('call').textContent='No qualifying hours. Lower the minimum to include more flights.';
+    return;
+  }
+  const [h,n,k,u,l,p]=a[0];
+  const margin=a.length>1 ? l-a[1][4] : null;
+  let comparison='';
+  if(margin===0) comparison='The top hours have the same number of delays. The table uses late percentage, then earlier time, to break ties.';
+  else if(margin!==null) comparison='That is '+margin+' more delayed '+(margin===1?'flight':'flights')+' than at '+hour(a[1][0])+'.';
+  el('call').innerHTML='<div class="summary"><div class="choice"><span class="tag">FIRST HOUR TO COVER</span><strong>'+hour(h)+' – '+hour(h+1)+'</strong>'+airport+' · '+month+' 2013</div><div class="details"><p><b>'+l+' of '+k+' measured departures</b> were at least 15 minutes late ('+p.toFixed(1)+'%).</p><p>Of '+n+' scheduled flights, '+u+' had no delay data. '+comparison+'</p></div></div>';
+  for(const [hr,scheduled,known,unknown,late,rate] of a){
+    const row=el('rows').insertRow();
+    for(const value of [hour(hr),late,rate.toFixed(1)+'%',known,unknown,scheduled]) row.insertCell().textContent=value;
+    row.cells[4].className=row.cells[5].className='optional';
+    row.cells[1].innerHTML='<div class="volume"><div class="track" aria-hidden="true"><i class="fill" style="width:'+(100*late/Math.max(1,a[0][4]))+'%"></i></div><span>'+late+'</span></div>';
+  }
+}
+el('export').onclick=()=>{
+  const airport=el('airport').value, month=el('month').value;
+  const csv=['airport,year,month,scheduled_hour,scheduled,known,unknown,late_15min,late_percent'];
+  for(const row of selected()) csv.push([airport,2013,month,...row].join(','));
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([csv.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  link.download='ShiftScope-'+airport+'-2013-'+month.padStart(2,'0')+'-min'+el('floor').value+'.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+render();
+</script>
+</body>
+</html>

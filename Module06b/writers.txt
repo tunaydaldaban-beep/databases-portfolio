@@ -1,0 +1,5 @@
+SQLite
+second session sees (0,)
+blocked database is locked
+two committed increments (2,)
+stale replacement 2 + two intended increments -> (3,)

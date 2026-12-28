@@ -1,6 +1,10 @@
 # Module 2 — Technical completion report
 
-## Current status update — 22 October 2026
+## Follow-up · 28 December 2026
+
+The [Mermaid lab](mermaid-lab.md) now includes three diagrams, a schema round trip and a negative-price test. The report below records the earlier October checkpoint. The class sharing activity remains undocumented.
+
+## Original status update · 22 October 2026
 
 This update supersedes the delivery and personal-progress statements in the original report below.
 
@@ -11,7 +15,7 @@ This update supersedes the delivery and personal-progress statements in the orig
 - My personalized reflection was published in `3516e3c`.
 - Initial personal study notes were published in `c382db8`.
 - The Module 2 README evidence links and instructions were restored in `4b9b0cb`.
-- I had a brief discussion with İsa Babayev. This was not the neighboring-pod activity required by Task C.
+- I had a brief discussion with Isa Babayev. This was not the neighboring-pod activity required by Task C.
 
 Personal takeaways from both sourced ER examples and our pod discussion are recorded. The diagram was shared in Discord: https://discord.com/channels/1064132619735928932/1560197797364502559/1562617893227733102
 

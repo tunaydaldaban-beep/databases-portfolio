@@ -1,6 +1,6 @@
 # Module 03 — SQL Notes and Verification
 
-Prepared and verified locally on my Windows computer. I ran the benchmark and injection demonstration, inspected query plans, and discussed the module with İsa.
+Prepared and verified locally on my Windows computer. I ran the benchmark and injection demonstration, inspected query plans, and discussed the module with Isa.
 
 ## References
 
@@ -314,7 +314,7 @@ Use bound parameters for values. Placeholders do not replace table or column ide
 
 ## Peer discussion and next steps
 
-I discussed the module with İsa. We both found organizing the work and locating small mistakes challenging. This was a general discussion rather than a detailed comparison of our query plans.
+I discussed the module with Isa. We both found organizing the work and locating small mistakes challenging. This was a general discussion rather than a detailed comparison of our query plans.
 
 Recorded algebra practice:
 
@@ -322,7 +322,7 @@ Recorded algebra practice:
 - My own attempt on a new job_id condition after guided practice.
 - A comparison of my original answer with AI feedback and the corrected expression.
 
-Still to complete:
+A [comparison of the published runs](comparison.md) is now available. The following group activities remain undocumented.
 
 - A comparison of SQLite versions and plans with another pod.
 - The curiosity swaps and feedback notes.

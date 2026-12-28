@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ShiftScope: build database",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "python",
+        "Module07/ingest.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "ShiftScope: open dashboard",
+      "dependsOn": "ShiftScope: build database",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "python",
+        "Module07/app.py",
+        "--open"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: verify all modules",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "python",
+        "reproduce.py"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+loose [(1, 'temp_c', 9000.0), (1, 'temp_c', 'hot'), (2, 'bogus', -500.0)]
+INSERT INTO tight VALUES(1,'temp_c',9000) => CHECK constraint failed: v between -273.15 and 5000
+INSERT INTO tight VALUES(1,'temp_c','hot') => cannot store TEXT value in REAL column tight.v
+INSERT INTO tight VALUES(2,'bogus',-500) => CHECK constraint failed: metric in ('temp_c','vib_rms')
+INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (1,'2026-03-01 08:00:01', 9000, 1) => CHECK constraint failed: value >= -273.15 AND value <= 5000
+INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (1,'2026-03-01 08:00:02', 'hot', 1) => cannot store TEXT value in REAL column reading.value
+INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (99,'2026-03-01 08:00:03', 40, 1) => FOREIGN KEY constraint failed
+INSERT INTO sensor VALUES (3,'cnc-01','temp_c','degC') => UNIQUE constraint failed: sensor.machine_id, sensor.metric
+INSERT INTO reading(sensor_id,ts,value,interval_s) VALUES(1,'x',1,0) => CHECK constraint failed: interval_s > 0
+INSERT INTO sensor VALUES(3,'cnc-03','temp_c',NULL) => NOT NULL constraint failed: sensor.unit
+pass 1 readings alarms audits [3, 1, 1]
+pass 2 readings alarms audits [3, 1, 1]
+generated [(41.7, 1, 41.7), (2.7, 1, 2.7), (2.0, 2, 4.0)]
+alarm [(1, 2, '2026-03-01 09:00:00', 2.7, 'vibration over 2.0 mm/s')]
+audit [(1, 1, 41.5, 41.7, '2026-12-28 11:10:15'), (2, 2, 2.7, 1.4, '2026-12-28 11:10:15')]
+public_readings [('2026-03-01 08:00:00', 41.7), ('2026-03-01 09:00:00', 1.4), ('2026-03-01 09:00:01', 2.0)]
+machine_health [('cnc-01', 'temp_c', 41.7, 1), ('cnc-01', 'vib_rms', 2.0, 2)]
+delete from reading => attempt to write a readonly database
+mode 0o444
+OS protection attempt to write a readonly database
+off 10k ms 23.26
+after replay alarms 0
+AFTER 10k ms 32.21
+after replay alarms 10000
+BEFORE 10k ms 30.02
+after replay alarms 10001

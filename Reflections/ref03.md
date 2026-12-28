@@ -18,7 +18,7 @@ The benchmark showed that an index could speed up a single-day lookup while a co
 
 ## Interaction with peers and instructors
 
-I discussed the module with my groupmate, İsa Babayev. We had similar difficulties with organizing the work and identifying mistakes in the code. Comparing our experiences showed that these challenges were shared, although we have not yet recorded a detailed comparison of our query plans.
+I discussed the module with my groupmate, Isa Babayev. We had similar difficulties with organizing the work and identifying mistakes in the code. Comparing our experiences showed that these challenges were shared, and a later [comparison](../Module03/comparison.md) records the query plans from both portfolios.
 
 ## How did you verify AI suggestions?
 
@@ -26,4 +26,4 @@ AI supported the preparation of the scripts and explanations, and I consulted it
 
 ## Help and extra work
 
-Discussing difficulties with İsa and using AI explanations helped me work through the module. The optional subquery and window-function examples were also included in the scripts I ran, and their results matched. My next step is to practise explaining the queries and results more independently.
+Discussing difficulties with Isa and using AI explanations helped me work through the module. The optional subquery and window-function examples were also included in the scripts I ran, and their results matched. My next step is to practise explaining the queries and results more independently.

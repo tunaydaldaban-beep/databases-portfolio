@@ -1,0 +1,4 @@
+[('machine', 'maint_job', 'machine_id', [(1, 2), (2, 0)]), ('maint_job', 'job_part', 'job_id', [(1, 2), (2, 1)]), ('part', 'job_part', 'part_no', [('P-1', 2), ('P-2', 1)]), ('technician', 'maint_job', 'technician_id', [(1, 2), (2, 0)])]
+negative price rejected
+[('machine', 'maint_job', 'machine_id', [(1, 2), (2, 0)]), ('maint_job', 'job_part', 'job_id', [(1, 2), (2, 1)]), ('part', 'job_part', 'part_no', [('P-1', 2), ('P-2', 1)]), ('technician', 'maint_job', 'technician_id', [(1, 2), (2, 0)])]
+negative price accepted

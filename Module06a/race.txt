@@ -1,0 +1,4 @@
+dashboard 350 equal groups ('cnc-01', 'Bielefeld', 'tech-0', 59850.0)
+dashboard  sqlite  1348.9 ms [1295.6-1525.9]   duckdb   12.8 ms [10.3-13.8]    105.0x
+monthly 1500 equal groups ('2026-01', 'cnc-01', 1780, 18690.0)
+monthly    sqlite  1543.5 ms [1476.9-1684.7]   duckdb   28.6 ms [26.3-100.1]     54.0x

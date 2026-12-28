@@ -1,0 +1,14 @@
+CREATE TABLE readings(ts text,machine text,temp_c real,vib_rms real,spindle_load real);
+.mode csv
+.import body.csv readings
+.mode box
+.read queries.sql
+.mode json
+select * from readings limit 1;
+.mode insert readings
+select * from readings limit 1;
+.backup backup.db
+vacuum into 'compact.db';
+attach 'telemetry.db' as t;
+.mode box
+select a.machine,count(*) matched from main.readings a join t.readings b using(machine,ts) group by a.machine;

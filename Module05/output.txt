@@ -1,0 +1,46 @@
+conflicting prices [(9.0,), (6.0,)]
+cnc-02 remaining (0,)
+incomplete insert (None, 'cnc-99', 'Berlin', None, None, None)
+machine 50
+part 10
+job 20000
+job_part 200000
+flat_jobpart 200000
+report_jobpart 200000
+report 350 matching groups
+(13, 0, 216, 'SCAN jp')
+(15, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
+(23, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
+(28, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
+(33, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine')
+(15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+3NF ms [56.604, 65.642, 55.758, 56.622, 56.843] median 56.622
+report ms [51.152, 63.918, 51.186, 49.739, 61.436] median 51.186
+update rows, ms before rollback 1 0.192
+update rows, ms before rollback 4000 7.131
+[('normalized (job + job_part + part + machine)', 4071424)]
+[('denormalized (report_jobpart)', 11091968)]
+DuckDB report ms [7.504, 13.491, 5.534, 4.828, 7.663]
+dimensions 3500 matching groups
+(19, 0, 216, 'SCAN jp')
+(21, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
+(29, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
+(34, 0, 47, 'SEARCH sd USING INDEX sqlite_autoindex_site_dim_1 (site=?)')
+(39, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
+(44, 0, 47, 'SEARCH v USING INDEX sqlite_autoindex_vendor_1 (part_no=?)')
+(53, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(6, 0, 216, 'SCAN report_jobpart')
+(13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+3NF ms [96.319, 109.279, 97.435, 92.183, 91.782] median 96.319
+report ms [59.928, 59.68, 61.481, 59.283, 59.624] median 59.68
+report 350 matching groups
+(13, 0, 216, 'SCAN jp')
+(15, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
+(20, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
+(28, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
+(33, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine')
+(15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+3NF ms [63.229, 63.725, 60.726, 59.43, 60.648] median 60.726
+report ms [52.771, 52.631, 49.198, 49.767, 47.426] median 49.767

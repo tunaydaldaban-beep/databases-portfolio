@@ -1,0 +1,358 @@
+Python 3.14.11 SQLite 3.55.0 DuckDB 1.5.6
+Running module-01 generate_telemetry
+wrote <temporary>/module-01/telemetry.csv (7.8 MB, 172800 rows)
+Running module-01 load_telemetry
+loaded 172800 rows into <temporary>/module-01/telemetry.db
+Running module-01 analyze
+Verified all three Task 6 results, Task 7 average, and boundary counterexample. See query-results.md.
+Running Module02 run_audit
+Python 3.14.11
+SQLite 3.55.0
+Pydantic 2.14.1
+SQLAlchemy 2.1.5
+Platform Linux-6.18.64-x86_64-with-glibc2.41
+test_duplicate_pair (test_contract.DatabaseTests.test_duplicate_pair) ... ok
+test_duplicate_part (test_contract.DatabaseTests.test_duplicate_part) ... ok
+test_duplicate_serial (test_contract.DatabaseTests.test_duplicate_serial) ... ok
+test_fk_enabled (test_contract.DatabaseTests.test_fk_enabled) ... ok
+test_fractional_cent (test_contract.DatabaseTests.test_fractional_cent) ... ok
+test_many_to_many (test_contract.DatabaseTests.test_many_to_many) ... ok
+test_negative_price (test_contract.DatabaseTests.test_negative_price) ... ok
+test_null_required (test_contract.DatabaseTests.test_null_required) ... ok
+test_orphan_machine (test_contract.DatabaseTests.test_orphan_machine) ... ok
+test_orphan_part (test_contract.DatabaseTests.test_orphan_part) ... ok
+test_orphan_technician (test_contract.DatabaseTests.test_orphan_technician) ... ok
+test_parent_delete (test_contract.DatabaseTests.test_parent_delete) ... ok
+test_sqlalchemy_fk (test_contract.DatabaseTests.test_sqlalchemy_fk) ... ok
+test_text_price (test_contract.DatabaseTests.test_text_price) ... ok
+test_bad_prices (test_contract.ModelTests.test_bad_prices) ... ok
+test_blank_site (test_contract.ModelTests.test_blank_site) ... ok
+test_calendar_date (test_contract.ModelTests.test_calendar_date) ... ok
+test_duplicate_parts (test_contract.ModelTests.test_duplicate_parts) ... ok
+test_missing (test_contract.ModelTests.test_missing) ... ok
+test_positive_id (test_contract.ModelTests.test_positive_id) ... ok
+test_serial (test_contract.ModelTests.test_serial) ... ok
+test_valid (test_contract.ModelTests.test_valid) ... ok
+test_valid_job (test_contract.ModelTests.test_valid_job) ... ok
+test_valid_part (test_contract.ModelTests.test_valid_part) ... ok
+test_valid_technician (test_contract.ModelTests.test_valid_technician) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.029s
+
+OK
+
+PASS: fixture, audits, sketch proof, DDL reconstruction and contract tests
+Running Module02 run_stretchers
+PASS accepted: single CNC
+PASS accepted: single injection
+PASS rejected: unknown subtype (CHECK constraint failed: kind IN ('cnc','injection'))
+PASS rejected: missing required subtype payload (CHECK constraint failed: (kind='cnc' AND axes IS NOT NULL AND axes>=1 AND clamp_tonnes IS NULL)
+    OR (kind='injection' AND clamp_tonnes IS NOT NULL AND clamp_tonnes>0 AND axes IS NULL))
+PASS rejected: both payloads (CHECK constraint failed: (kind='cnc' AND axes IS NOT NULL AND axes>=1 AND clamp_tonnes IS NULL)
+    OR (kind='injection' AND clamp_tonnes IS NOT NULL AND clamp_tonnes>0 AND axes IS NULL))
+PASS accepted: base CNC
+PASS accepted: CNC child
+PASS rejected: overlapping subtype (FOREIGN KEY constraint failed)
+PASS rejected: orphan subtype (FOREIGN KEY constraint failed)
+PASS accepted: base without child demonstrates incomplete coverage
+PASS completeness counterexample: base ID 2 has no subtype row
+
+Running Module02 roundtrip
+[('machine', 'maint_job', 'machine_id', [(1, 2), (2, 0)]), ('maint_job', 'job_part', 'job_id', [(1, 2), (2, 1)]), ('part', 'job_part', 'part_no', [('P-1', 2), ('P-2', 1)]), ('technician', 'maint_job', 'technician_id', [(1, 2), (2, 0)])]
+negative price rejected
+[('machine', 'maint_job', 'machine_id', [(1, 2), (2, 0)]), ('maint_job', 'job_part', 'job_id', [(1, 2), (2, 1)]), ('part', 'job_part', 'part_no', [('P-1', 2), ('P-2', 1)]), ('technician', 'maint_job', 'technician_id', [(1, 2), (2, 0)])]
+negative price accepted
+Running Module03 bench
+{
+  "counts": {
+    "customer": 2000,
+    "product": 500,
+    "orders": 60000,
+    "order_line": 240000
+  },
+  "dashboard": [
+    [
+      "Bielefeld",
+      500,
+      11242176.0
+    ],
+    [
+      "G\u00fctersloh",
+      500,
+      8422344.0
+    ],
+    [
+      "M\u00fcnster",
+      500,
+      5493504.0
+    ],
+    [
+      "Paderborn",
+      500,
+      2815656.0
+    ]
+  ],
+  "checks": [
+    "Row counts",
+    "Results unchanged across all index stages",
+    "Independent Python dashboard calculation",
+    "Boundary fixture: start/end dates, duplicate lines, customer without orders, order without lines",
+    "All three late-order rewrites agree",
+    "Aggregate WHERE fails; HAVING succeeds"
+  ]
+}
+Running Module03 injection_demo
+normal: [(1, 'Customer 1')]
+apostrophe crash: near "Brien": syntax error
+payload: ' OR '1'='1
+unsafe payload: 2000 rows
+safe payload: []
+safe apostrophe: [(2001, "O'Brien")]
+
+Running Module04 ingest
+loose [(1, 'temp_c', 9000.0), (1, 'temp_c', 'hot'), (2, 'bogus', -500.0)]
+INSERT INTO tight VALUES(1,'temp_c',9000) => CHECK constraint failed: v between -273.15 and 5000
+INSERT INTO tight VALUES(1,'temp_c','hot') => cannot store TEXT value in REAL column tight.v
+INSERT INTO tight VALUES(2,'bogus',-500) => CHECK constraint failed: metric in ('temp_c','vib_rms')
+INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (1,'2026-03-01 08:00:01', 9000, 1) => CHECK constraint failed: value >= -273.15 AND value <= 5000
+INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (1,'2026-03-01 08:00:02', 'hot', 1) => cannot store TEXT value in REAL column reading.value
+INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (99,'2026-03-01 08:00:03', 40, 1) => FOREIGN KEY constraint failed
+INSERT INTO sensor VALUES (3,'cnc-01','temp_c','degC') => UNIQUE constraint failed: sensor.machine_id, sensor.metric
+INSERT INTO reading(sensor_id,ts,value,interval_s) VALUES(1,'x',1,0) => CHECK constraint failed: interval_s > 0
+INSERT INTO sensor VALUES(3,'cnc-03','temp_c',NULL) => NOT NULL constraint failed: sensor.unit
+pass 1 readings alarms audits [3, 1, 1]
+pass 2 readings alarms audits [3, 1, 1]
+generated [(41.7, 1, 41.7), (2.7, 1, 2.7), (2.0, 2, 4.0)]
+alarm [(1, 2, '2026-03-01 09:00:00', 2.7, 'vibration over 2.0 mm/s')]
+audit [(1, 1, 41.5, 41.7, '2026-12-28 11:39:10'), (2, 2, 2.7, 1.4, '2026-12-28 11:39:10')]
+public_readings [('2026-03-01 08:00:00', 41.7), ('2026-03-01 09:00:00', 1.4), ('2026-03-01 09:00:01', 2.0)]
+machine_health [('cnc-01', 'temp_c', 41.7, 1), ('cnc-01', 'vib_rms', 2.0, 2)]
+delete from reading => attempt to write a readonly database
+mode 0o444
+OS protection attempt to write a readonly database
+off 10k ms 43.95
+after replay alarms 0
+AFTER 10k ms 39.75
+after replay alarms 10000
+BEFORE 10k ms 35.54
+after replay alarms 10001
+Running Module05 anomalies
+site rows changed 3
+unused part (None, None, None, None, 'P-9999', 10.0)
+P-0001 facts left (0,)
+Running Module05 bench
+conflicting prices [(9.0,), (6.0,)]
+cnc-02 remaining (0,)
+incomplete insert (None, 'cnc-99', 'Berlin', None, None, None)
+machine 50
+part 10
+job 20000
+job_part 200000
+flat_jobpart 200000
+report_jobpart 200000
+report 350 matching groups
+(13, 0, 216, 'SCAN jp')
+(15, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
+(23, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
+(28, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
+(33, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine')
+(15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+3NF ms [58.505, 59.538, 58.675, 58.006, 66.313] median 58.675
+report ms [52.578, 53.442, 56.103, 59.345, 81.586] median 56.103
+update rows, ms before rollback 1 0.427
+update rows, ms before rollback 4000 3.288
+[('normalized (job + job_part + part + machine)', 4071424)]
+[('denormalized (report_jobpart)', 11091968)]
+DuckDB report ms [8.735, 8.697, 9.655, 8.07, 7.812]
+dimensions 3500 matching groups
+(19, 0, 216, 'SCAN jp')
+(21, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
+(29, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
+(34, 0, 47, 'SEARCH sd USING INDEX sqlite_autoindex_site_dim_1 (site=?)')
+(39, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
+(44, 0, 47, 'SEARCH v USING INDEX sqlite_autoindex_vendor_1 (part_no=?)')
+(53, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(6, 0, 216, 'SCAN report_jobpart')
+(13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+3NF ms [92.016, 98.993, 96.915, 95.534, 99.35] median 96.915
+report ms [57.056, 57.212, 61.422, 62.431, 58.344] median 58.344
+report 350 matching groups
+(13, 0, 216, 'SCAN jp')
+(15, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
+(20, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
+(28, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
+(33, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine')
+(15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+3NF ms [64.874, 64.424, 63.906, 64.12, 67.762] median 64.424
+report ms [49.2, 48.519, 50.669, 50.365, 49.858] median 49.858
+Running Module05 drop
+[(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine'), (15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+350 722610.0 59.713
+[(6, 0, 216, 'SCAN report_jobpart'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+350 722610.0 38.475
+Running Module06a prepare
+history rows: 2000000
+csv bytes   : 10805002
+Running Module06a to_parquet
+parquet rows: 2000000
+parquet MB  : 2.32
+Running Module06a race
+dashboard 350 equal groups ('cnc-01', 'Bielefeld', 'tech-0', 59850.0)
+dashboard  sqlite  1373.1 ms [1278.6-1458.7]   duckdb   20.3 ms [17.1-28.0]     67.6x
+monthly 1500 equal groups ('2026-01', 'cnc-01', 1780, 18690.0)
+monthly    sqlite  1695.8 ms [1635.4-1913.8]   duckdb   21.3 ms [16.0-27.2]     79.5x
+Running Module06a plan
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+     EXPLAIN ANALYZE     SELECT machine_id, site, technician, SUM(part_price) AS cost     FROM read_parquet(?)     GROUP BY machine_id, site, technician 
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0223s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│             #2            │
+│                           │
+│    Aggregates: sum(#3)    │
+│                           │
+│                           │
+│                           │
+│          350 rows         │
+│           0.10s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         machine_id        │
+│            site           │
+│         technician        │
+│         part_price        │
+│                           │
+│                           │
+│                           │
+│       2,000,000 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│         machine_id        │
+│            site           │
+│         technician        │
+│         part_price        │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│ <temporary>/Module06a│
+│  /report_history.parquet  │
+│                           │
+│                           │
+│                           │
+│       2,000,000 rows      │
+│           0.04s           │
+└───────────────────────────┘
+
+Running Module06a boundary
+inserts sqlite      1.3 ms | duckdb   1068.4 ms
+lookups sqlite      1.3 ms | duckdb    491.8 ms
+sqlite3 batch ms 0.49
+duckdb batch ms 459.66
+Running Module06a json_read
+[('Fanuc', 'cnc-02', 420000.0), ('Siemens', 'cnc-01', 420000.0), ('Siemens', 'cnc-03', 420000.0)]
+Running Module06a stretch
+[(6, 0, 216, 'SCAN report_history'), (8, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+SQLite (2000000, 21000000.0) 112685056
+report_history.parquet 2323412 (2000000, 21000000.0)
+[(0, '2026-01-01', '2028-06-27'), (1, '2026-01-01', '2028-06-27'), (2, '2026-01-01', '2028-06-27'), (3, '2026-01-01', '2028-06-27'), (4, '2026-01-01', '2028-06-27')]
+1 groups, median ms 2.01
+350 groups, median ms 12.77
+sorted.parquet 4450325 (2000000, 21000000.0)
+[(0, '2026-01-01', '2026-02-25'), (1, '2026-02-25', '2026-04-22'), (2, '2026-04-22', '2026-06-16'), (3, '2026-06-16', '2026-08-12'), (4, '2026-08-12', '2026-10-07')]
+1 groups, median ms 1.45
+350 groups, median ms 13.09
+report_zstd.parquet 1367276 (2000000, 21000000.0)
+[(0, '2026-01-01', '2028-06-27'), (1, '2026-01-01', '2028-06-27'), (2, '2026-01-01', '2028-06-27'), (3, '2026-01-01', '2028-06-27'), (4, '2026-01-01', '2028-06-27')]
+1 groups, median ms 2.2
+350 groups, median ms 13.2
+Running Module06a refresh --check
+SQLite (2000000, 21000000.0) Parquet (2000000, 21000000.0) bytes 2464511 ms 4337
+Running Module06a refresh --check
+SQLite (2000000, 21000000.0) Parquet (2000000, 21000000.0) bytes 2464511 ms 4899
+Running Module06b json_bench
+-- a path behaves like a column (first five rows)
+('cnc-01', 'Siemens')
+('cnc-02', 'Fanuc')
+('molder-07', 'Arburg')
+('device-0004', 'Fanuc')
+('device-0005', 'Arburg')
+-- the ->> shorthand returns a scalar (first five rows)
+('cnc-01', '4.2')
+('cnc-02', '3.9')
+('molder-07', '8.1')
+('device-0004', '4.4')
+('device-0005', '0.5')
+-- an object becomes rows
+('cnc-01', 'vendor', 'Siemens')
+('cnc-01', 'firmware', '4.2')
+('cnc-01', 'calibrated', '2026-01-10')
+-- index the path you filter on, then prove it
+[(3, 0, 61, 'SEARCH device USING INDEX ix_device_vendor (<expr>=?)')]
+-- now break it: the shorthand is a different expression
+[(2, 0, 216, 'SCAN device')]
+Both expressions returned 334 matching devices.
+Invalid JSON rejected CHECK constraint failed: json_valid(meta)
+Running Module06b kv_compare
+shelve  set=   0.167s get=   0.082s
+sqlite  set=   0.025s get=   0.096s
+Running Module06b writers
+SQLite
+second session sees (0,)
+blocked database is locked
+two committed increments (2,)
+stale replacement 2 + two intended increments -> (3,)
+Running Module07 verify
+scheduled, observed, late (336776, 328521, 72914) changes 336792 ms 1941
+scheduled, observed, late (336776, 328521, 72914) changes 0 ms 1438
+SQLite 3.55.0 bytes 13783040
+before [(7, 0, 216, 'SCAN departure'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY'), (64, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+median ms 17.872 [18.113, 17.55, 17.132, 17.587, 17.872, 17.46, 18.041, 20.782, 18.199]
+top hour (17, 773, 745, 28, 368, 49.4)
+after [(8, 0, 62, 'SEARCH departure USING INDEX ix_shift (origin=? AND month=?)'), (59, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+median ms 0.913 [0.901, 0.974, 0.913, 0.894, 0.867, 0.998, 0.92, 0.976, 0.901]
+top hour (17, 773, 745, 28, 368, 49.4)
+36 airport-month comparisons passed
+toy naive [('A',), ('B',)] bound []
+rejected [(4, "invalid literal for int() with base 10: 'abc'"), (5, 'FOREIGN KEY constraint failed'), (6, 'CHECK constraint failed: hour BETWEEN 0 AND 23'), (7, 'not enough values to unpack (expected 5, got 0)')]
+boundary, null denominator, missing field, FK and hour checks passed
+Running Module07 app
+ShiftScope.html ready
+Running Module07 check_snapshot
+Truncated and malformed input both preserved the previous snapshot.
+All 144 filter combinations in the offline snapshot match SQL.
+27 runs passed.

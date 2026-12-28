@@ -1,0 +1,4 @@
+inserts sqlite      1.2 ms | duckdb   1092.8 ms
+lookups sqlite      1.7 ms | duckdb    568.4 ms
+sqlite3 batch ms 0.59
+duckdb batch ms 252.4

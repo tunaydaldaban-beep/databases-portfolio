@@ -26,7 +26,7 @@ The word "overnight" also needed clarification. A query for readings after 18:00
 
 The peer feedback on my Module 1 work raised the question of whether the overnight query should include the early morning until 06:00. This was useful because it focused on the meaning of the query rather than only its syntax.
 
-I also reviewed İsa's Module 1 work and prepared feedback on his SQL and verification approach.
+I also reviewed Isa's Module 1 work and prepared feedback on his SQL and verification approach.
 
 ## How did you verify AI suggestions?
 

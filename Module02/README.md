@@ -24,6 +24,7 @@ uv run python Module02/run_audit.py
 uv run python Module02/contract.py
 uv run python -m unittest discover -s Module02/tests -v
 uv run python Module02/run_stretchers.py
+uv run python Module02/roundtrip.py
 ```
 
 The audit runner recreates `Module02/legacy.db` from the deliberately flawed fixture and refreshes the evidence files. Contract tests use isolated in-memory databases. Generated database files are ignored by Git.
@@ -42,10 +43,10 @@ The corrected schema uses five tables, including a separate Technician entity. N
 - [Personal reflection](../Reflections/ref02.md)
 - [Technical completion report](technical-completion-report.md)
 - [Professor's workbook](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/02-data-contracts-and-legacy-schemas.md)
-- Pod mate: [İsa Babayev's portfolio](https://github.com/isa-babayev-ibabayev/databases-portfolio)
+- Pod mate: [Isa Babayev's portfolio](https://github.com/isa-babayev-ibabayev/databases-portfolio)
 
 ## Submission and collaboration note
 
 The core technical work, local verification, personal reflection and Discord share are complete. Discussion took place within our two-person pod (Tunay Daldaban and Isa Babayev). No neighboring pod was available, so the cross-pod activity was not performed.
 
-See the [study log](study-log.md) for discussion points and the [Discord post](https://discord.com/channels/1064132619735928932/1560197797364502559/1562617893227733102) for the shared diagram. Optional Task 4 is included; optional Task 5 was not completed. This status does not claim an instructor waiver or assessment of understanding.
+See the [study log](study-log.md) for discussion points and the [Discord post](https://discord.com/channels/1064132619735928932/1560197797364502559/1562617893227733102) for the shared diagram. The later [diagram round trip](mermaid-lab.md) adds three examples and a counterexample for a constraint lost during reconstruction. No additional peer exchange is recorded.

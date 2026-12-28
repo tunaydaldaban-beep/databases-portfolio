@@ -1,0 +1,4 @@
+[(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine'), (15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+350 722610.0 53.296
+[(6, 0, 216, 'SCAN report_jobpart'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+350 722610.0 35.758

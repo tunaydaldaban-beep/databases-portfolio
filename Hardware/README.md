@@ -1,16 +1,12 @@
-# Hardware
+# Data sources and equipment
 
-This is the hardware, I/we took out.
+The database labs run on a laptop. No sensor kit or wiring is needed to reproduce the experiments. The work uses seeded telemetry, short CSV fixtures and a historical public dataset.
 
-## year-month-day
+| Input | Origin | First check |
+|---|---|---|
+| Machine telemetry | [Seeded generator](../module-01/generate_telemetry.py) | Count readings per machine and check the shift boundary. |
+| Edge readings | [CSV fixture](../Module04/readings.csv) | Ingest twice and count alarms. |
+| Maintenance history | [Synthetic job and part tables](../Module05/setup.sql) | Compare the source and normalized row counts. |
+| Scheduled departures | [NYC flight extract](../Module07/extract.py) | Compare recorded departures with scheduled totals. |
 
-- Dupont cables 20 socket to socket (watch https://youtu.be/yXirMBP3x4U for documentation)
-- 1x large breadboard, 1x medium size breadboard (watch https://youtu.be/yXirMBP3x4U for documentation)
--  ...
-
-![A picture showing all parts taken out this day.](/images/img01.jpg "A picture showing all parts taken out this day.]")
-
-## Connectivity Classification Table
-
-TODO: here will be a table showing different connection options like serial (uart/rs232), i2c, onewire, pwm, ... 
-and corresponding wiring documentation (update table when you get new and/or interesting parts)
+[Reproduction guide](../PORTFOLIO.md)

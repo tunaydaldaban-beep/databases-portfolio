@@ -1,0 +1,13 @@
+scheduled, observed, late (336776, 328521, 72914) changes 336792 ms 1951
+scheduled, observed, late (336776, 328521, 72914) changes 0 ms 1474
+SQLite 3.55.0 bytes 13783040
+before [(7, 0, 216, 'SCAN departure'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY'), (64, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+median ms 19.395 [18.286, 19.81, 21.649, 22.294, 18.957, 19.395, 18.472, 19.227, 21.801]
+top hour (17, 773, 745, 28, 368, 49.4)
+after [(8, 0, 62, 'SEARCH departure USING INDEX ix_shift (origin=? AND month=?)'), (59, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+median ms 1.059 [1.028, 1.372, 1.059, 1.182, 1.014, 1.048, 1.156, 1.094, 0.989]
+top hour (17, 773, 745, 28, 368, 49.4)
+36 airport-month comparisons passed
+toy naive [('A',), ('B',)] bound []
+rejected [(4, "invalid literal for int() with base 10: 'abc'"), (5, 'FOREIGN KEY constraint failed'), (6, 'CHECK constraint failed: hour BETWEEN 0 AND 23'), (7, 'not enough values to unpack (expected 5, got 0)')]
+boundary, null denominator, missing field, FK and hour checks passed
