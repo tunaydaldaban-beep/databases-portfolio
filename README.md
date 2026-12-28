@@ -40,3 +40,6 @@ In VS Code, **Ctrl+Shift+B** rebuilds ShiftScope and opens it in the browser. Fo
 ## Collaboration
 
 [Isa Babayev](https://github.com/isa-babayev-ibabayev/databases-portfolio) was my pod partner for the early labs. The [review notes](PEER-REVIEW.md) link his comments. ShiftScope is an independent prototype. The presentation files are preparation material.
+## AI assistance
+
+I did most of the work and reviewed and checked all of it. I used AI as an assistant; specific uses are documented in the module records.
