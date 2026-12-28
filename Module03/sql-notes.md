@@ -26,7 +26,7 @@ The following prompt comes from the course instructions and was used as the quer
 
 > SQLite schema: customer(customer_id, name, city), product(product_id, sku, price), orders(order_id, customer_id, ordered_on, status), order_line(order_id, product_id, qty). Write a query that returns, for each city, the number of distinct customers and the total revenue (sum of qty*price) of orders placed in 2025, ordered by revenue descending.
 
-The SQL in [queries.sql](queries.sql) was prepared with AI assistance and follows the course reference query. The optimization suggestions and AI-provided predictions recorded before the initial execution are in [predictions.md](predictions.md). These are not independent student predictions.
+ChatGPT helped draft the [SQL](queries.sql) from the course specification and suggested the [query plans](predictions.md) before the first run.
 
 The grouped late-orders query was the default approach. Correlated-subquery and window-function alternatives are recorded in [extra-plans.md](extra-plans.md).
 

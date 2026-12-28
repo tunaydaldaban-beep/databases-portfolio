@@ -14,7 +14,7 @@ The [runner](reproduce.py) uses a temporary directory to preserve the saved meas
 
 | Step | What to check |
 |---|---|
-| 01 | Generate 172,800 readings, load SQLite and compare four queries with a CSV recount. [Shell](Module01/shell-power.md) and [Datasette](Module01/datasette.md) evidence is separate. |
+| 01 | Generate 172,800 readings, load SQLite and check four lab queries and the evening inspection ranking against the CSV. [Shell](Module01/shell-power.md) and [Datasette](Module01/datasette.md) evidence is separate. |
 | 02 | Reconstruct five defects, run 25 contract tests and check inheritance and the [diagram round trip](Module02/mermaid-lab.md). |
 | 03 | Rebuild 240,000 order lines, compare indexes and run a local binding demonstration. The repeated queries can take a minute. |
 | 04 | Check rejected writes, trigger timing and a repeated CSV. File permissions depend on the operating system. |
@@ -34,6 +34,6 @@ uv run --frozen python Module07/app.py --open
 
 ## Reading the results
 
-The original Windows runs in Modules 1–3 record their own environments. The saved engineering benchmarks in Modules 4–7 used Python 3.12.16, SQLite 3.55.0 and DuckDB 2.0.1 on Linux. A separate [verification run](VERIFICATION.md) uses the repository lockfile. Compare row counts and groups before comparing times. Different machines, parallelism and caches affect the timing.
+The original Windows runs in Modules 1–3 record their own environments. The original engineering benchmarks in Modules 5 and 6 used Python 3.12.16, SQLite 3.55.0 and DuckDB 2.0.1 on Linux. The measurements in Modules 4 and 7 come from the [latest verification run](VERIFICATION.md) using the repository lockfile. Compare row counts and groups before comparing times. Different machines, parallelism and caches affect the timing.
 
-The course workbook supplied the fixtures, study prompts and starter scripts for the database labs. The work extends them with replay tests, an independent result comparison, a staged refresh and the ShiftScope prototype. AI assistance was used for implementation, testing and editing. See the [verification log](Module07/docs/evidence.md) for examples. [Peer feedback](PEER-REVIEW.md) and [personal review drafts](Reflections/README.md) are kept separate.
+The course workbook supplied the fixtures, study prompts and starter scripts for the database labs. The work extends them with replay tests, an independent result comparison, a staged refresh and the ShiftScope prototype. I used ChatGPT to understand database concepts and help write, test and edit the code and documentation. See the [verification log](Module07/docs/evidence.md) for examples. [Peer feedback](PEER-REVIEW.md) and [personal review drafts](Reflections/README.md) are kept separate.

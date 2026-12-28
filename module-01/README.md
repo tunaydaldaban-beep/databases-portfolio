@@ -11,7 +11,7 @@ Student: Tunay Daldaban · HSBI Industrial Engineering
 5. Load data into SQLite and query it from Python using bound parameters.
 6. Run and verify AI-generated SQL.
 
-Exploration plan: use CNC telemetry to investigate vibration alarms and verify AI-generated time filters.
+The [evening inspection example](../Module01/story-seed.md) combines the vibration threshold and the time filter in one query.
 
 ## Evidence and links
 
@@ -33,9 +33,7 @@ Exploration plan: use CNC telemetry to investigate vibration alarms and verify A
 
 ## Who are you?
 
-My main programming experience is with Python. I have also experimented with C# and basic HTML. Before this course, I had already used GitHub and the terminal.
-
-I had some basic familiarity with SQL and databases. This module gave me more practical experience organizing and filtering data and using a database from Python. My web-related experience includes trying basic HTML.
+I mainly use Python and have tried C# and HTML. Before the course I had used GitHub and the terminal and knew a little SQL. The telemetry lab gave me a chance to connect those skills by loading a CSV and checking the database results in Python.
 
 My goal is to become more confident storing and analyzing machine data and checking whether AI-generated SQL produces the intended results.
 

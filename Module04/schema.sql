@@ -50,10 +50,23 @@ BEGIN
     VALUES (NEW.sensor_id, NEW.ts, NEW.value, 'vibration over 2.0 mm/s');
 END;
 
--- 2. Audit every update, automatically.
+-- A correction can cross the threshold after the initial insert.
+-- Preserve past alarms and record only a new crossing from below or at 2.0.
+CREATE TRIGGER trg_vib_crossing
+AFTER UPDATE OF value ON reading
+FOR EACH ROW
+WHEN OLD.value <= 2.0 AND NEW.value > 2.0
+     AND (SELECT metric FROM sensor WHERE sensor_id = NEW.sensor_id) = 'vib_rms'
+BEGIN
+    INSERT INTO alarm(sensor_id, ts, value, reason)
+    VALUES (NEW.sensor_id, NEW.ts, NEW.value, 'corrected vibration over 2.0 mm/s');
+END;
+
+-- An interval correction alone leaves the measured value unchanged.
 CREATE TRIGGER trg_reading_audit
 AFTER UPDATE OF value ON reading
 FOR EACH ROW
+WHEN OLD.value IS NOT NEW.value
 BEGIN
     INSERT INTO audit(reading_id, old_value, new_value)
     VALUES (NEW.reading_id, OLD.value, NEW.value);

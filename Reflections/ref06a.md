@@ -2,11 +2,11 @@
 
 ## Take-away
 
-A fast result matters only after reproducing every group. Compare values before measuring speed.
+The first useful number was 1,500. That is how many monthly machine groups had to match before the timings meant anything.
 
 ## What was good?
 
-The two million source rows and 21 million cost total survived two rebuilds.
+Both refreshes preserved two million lines and a total cost of 21 million. The monthly comparison also checked where those costs ended up.
 
 ## What was difficult?
 
@@ -14,11 +14,11 @@ SQLite and DuckDB reverse the strftime arguments. A null month could silently co
 
 ## Exploration and show stoppers
 
-Sorting the data narrowed row groups. Zstd saved space but the dashboard took longer.
+Sorting by date let the March query skip some row groups. Compressing the file saved nearly a megabyte, but the dashboard took longer to read it.
 
 ## Interaction with peers and instructors
 
-A useful review question is whether a stale report beats a slow report. For current cost approvals the live report wins.
+I would ask the shift lead how long they can use yesterday’s totals after a refresh fails. For a purchase approval, the current figures are worth the wait.
 
 ## How did you verify AI suggestions?
 

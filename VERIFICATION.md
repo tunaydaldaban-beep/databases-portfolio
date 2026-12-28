@@ -4,14 +4,14 @@ A fresh run of `uv run --frozen python reproduce.py` passed **27 script invocati
 
 | Lab | Observable result |
 |---|---|
-| 01 | 172,800 readings. Independent counts, peaks, threshold checks and the 18:00 boundary passed. |
+| 01 | 172,800 readings. SQL and the CSV recount agreed on all four lab queries and the [evening inspection ranking](Module01/story-seed.md). |
 | 02 | All 25 contract tests passed. The schema reconstruction retained four relationships but lost the price check. |
 | 03 | The benchmark checked query results at each index stage. The bound lookup treated the demonstration input as literal data. |
-| 04 | A replay produced 10,001 alarms with BEFORE and 10,000 with AFTER. Elapsed times varied between runs. |
-| 05 | The basic query agreed across 350 groups and the additional joins across 3,500. |
+| 04 | A replay produced 10,001 alarms with BEFORE and 10,000 with AFTER. The correction test captured both upward crossings and all four vibration value changes. |
+| 05 | The basic query agreed across 350 groups and the additional joins across 3,500. Dropping the index preserved all 350 groups. |
 | 06a | SQLite and DuckDB agreed on 350 dashboard and 1,500 monthly groups. Two refreshes preserved 2,000,000 rows and a cost sum of 21,000,000. |
-| 06b | Both JSON expressions returned 334 devices. A malformed document failed validation. The SQLite fallback reproduced a blocked write and a stale update. |
-| 07 | Importing 336,776 rows again changed zero records. In this run the median query took 17.872 ms before indexing and 0.913 ms after. The truncated and malformed fixtures preserved the previous snapshot. |
+| 06b | Both JSON expressions returned 334 devices. The two session stores agreed on all 20,000 records. A malformed document failed validation. The SQLite fallback reproduced a blocked write and a stale update. |
+| 07 | Importing 336,776 rows again changed zero records. The median query took 20.843 ms before indexing and 0.920 ms after. Two bad flight batches and six invalid airline files preserved the previous snapshot. |
 
 ## Dashboard checks
 

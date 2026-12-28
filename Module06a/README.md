@@ -2,7 +2,21 @@
 
 [Memo and refresh](duckdb-notes.md) · [Raw race](race.txt) · [Measured plan](plan.txt) · [Boundary](boundary.txt) · [Extensions](stretch.txt) · [Reflection](../Reflections/ref06a.md)
 
-Build Module05 first. Run the scripts below in order with Python and DuckDB. prepare.py builds SQLite history and a 200k CSV. to_parquet.py expands the same base with ten 91-day offsets. race.py checks sorted result equality before one warm-up per side and five interleaved timed fetches. SQLite takes the format string first in strftime. Reversing its arguments silently loses the month. COUNT(*) counts part lines.
+Start with the [Module 5 database](../Module05/README.md). From the repository root, run the following commands.
+
+```sh
+uv run --frozen python Module06a/prepare.py
+uv run --frozen python Module06a/to_parquet.py
+uv run --frozen python Module06a/race.py
+uv run --frozen python Module06a/plan.py
+uv run --frozen python Module06a/boundary.py
+uv run --frozen python Module06a/json_read.py
+uv run --frozen python Module06a/stretch.py
+uv run --frozen python Module06a/refresh.py --check
+uv run --frozen python Module06a/refresh.py --check
+```
+
+The first two scripts expand the same 200,000 lines ten times, shifting the dates by 91 days each time. The first fetch from each engine doubles as a warm-up and a check that the sorted results agree. Five timed runs per engine follow in alternating order. SQLite takes the format string first in `strftime`. Reversing the arguments loses the month. Here `COUNT(*)` counts part lines, so a job using ten parts contributes ten rows.
 
 | Query | SQLite median [range] ms | DuckDB median [range] ms | Ratio |
 |---|---:|---:|---:|
@@ -25,4 +39,4 @@ The original loop uses SQLite's implicit transaction and DuckDB autocommit. Star
 2. stretch.py verifies 2,000,000 lines and 21,000,000 total on each copy. Sorting narrows the first group's dates from Jan 2026–Jun 2028 to Jan 1–Feb 25, 2026. The March scan fell from 2.37 to 1.39 ms. Groups outside the filter can be skipped.
 3. Zstd shrank 2,320,560 bytes to 1,384,158. The warm dashboard median increased from 7.57 to 9.83 ms in this separate run. Choose compression for space and test CPU cost.
 
-Finally run `uv run python Module06a/refresh.py --check` twice. Run stretch.py before this step to compare the original expansion layout.
+The last two commands check that a second refresh preserves the row count and total cost. Run the compression experiment first because the refresh replaces the original Parquet layout.

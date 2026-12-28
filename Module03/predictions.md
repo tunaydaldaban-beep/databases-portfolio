@@ -1,6 +1,6 @@
 # Predictions recorded before execution
 
-Prepared by ChatGPT during the assisted work, not claimed as Tunay's independent predictions.
+ChatGPT suggested the following plans before the first run. The [benchmark](benchmark.md) shows which ones SQLite chose.
 
 Dashboard: expect SCAN ol, primary-key SEARCH on orders/customer/product, temporary B-trees for grouping, DISTINCT counting and ordering. A broad annual range may not benefit from the date index. An order-line index may change join order without improving time.
 

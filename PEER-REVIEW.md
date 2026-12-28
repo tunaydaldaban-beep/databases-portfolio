@@ -16,7 +16,7 @@ Isa singled out the duplicate part, the missing machine reference and the distin
 
 The [Module 3 comparison](Module03/comparison.md) uses two public benchmark reports. The tests differ in version and sampling method. Both show why an index can improve one lookup while slowing a broad report.
 
-Two questions for a future review
+## Questions for the next review
 
-- If a vibration sample is corrected upward, should the new value create an alarm? The current rule fires on insertion.
-- In July at Newark, should 28 missing records change the staffing recommendation? Even if none were late and all 29 unknowns in the 15:00 group were late, that hour would reach 352 delayed flights, below 368.
+- A corrected vibration reading now triggers an alarm when it crosses above 2.0 mm/s. If the value later drops below the threshold, should the operator see the old alarm marked as resolved? The [current design](Module04/README.md) preserves the history.
+- Would passenger counts change the choice of 17:00 at Newark? The missing delays alone cannot overturn it. Even if every unknown at 15:00 counted as late, that hour would reach 352, still below the 368 confirmed delays at 17:00.

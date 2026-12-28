@@ -4,6 +4,7 @@ wrote <temporary>/module-01/telemetry.csv (7.8 MB, 172800 rows)
 Running module-01 load_telemetry
 loaded 172800 rows into <temporary>/module-01/telemetry.db
 Running module-01 analyze
+Evening vibration counts verified against CSV [('cnc-02', 3201), ('cnc-01', 4), ('cnc-03', 3)]
 Verified all three Task 6 results, Task 7 average, and boundary counterexample. See query-results.md.
 Running Module02 run_audit
 Python 3.14.11
@@ -38,7 +39,7 @@ test_valid_part (test_contract.ModelTests.test_valid_part) ... ok
 test_valid_technician (test_contract.ModelTests.test_valid_technician) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.029s
+Ran 25 tests in 0.022s
 
 OK
 
@@ -111,6 +112,7 @@ safe payload: []
 safe apostrophe: [(2001, "O'Brien")]
 
 Running Module04 ingest
+vibration corrections [(2.0, 2.7), (2.7, 2.9), (2.9, 1.4), (1.4, 2.1)] alarms [(2, 2.7), (2, 2.1)]
 loose [(1, 'temp_c', 9000.0), (1, 'temp_c', 'hot'), (2, 'bogus', -500.0)]
 INSERT INTO tight VALUES(1,'temp_c',9000) => CHECK constraint failed: v between -273.15 and 5000
 INSERT INTO tight VALUES(1,'temp_c','hot') => cannot store TEXT value in REAL column tight.v
@@ -125,17 +127,17 @@ pass 1 readings alarms audits [3, 1, 1]
 pass 2 readings alarms audits [3, 1, 1]
 generated [(41.7, 1, 41.7), (2.7, 1, 2.7), (2.0, 2, 4.0)]
 alarm [(1, 2, '2026-03-01 09:00:00', 2.7, 'vibration over 2.0 mm/s')]
-audit [(1, 1, 41.5, 41.7, '2026-12-28 11:39:10'), (2, 2, 2.7, 1.4, '2026-12-28 11:39:10')]
+audit [(1, 1, 41.5, 41.7, '2026-12-28 12:10:56'), (2, 2, 2.7, 1.4, '2026-12-28 12:10:56')]
 public_readings [('2026-03-01 08:00:00', 41.7), ('2026-03-01 09:00:00', 1.4), ('2026-03-01 09:00:01', 2.0)]
 machine_health [('cnc-01', 'temp_c', 41.7, 1), ('cnc-01', 'vib_rms', 2.0, 2)]
 delete from reading => attempt to write a readonly database
 mode 0o444
 OS protection attempt to write a readonly database
-off 10k ms 43.95
+off 10k ms 28.57
 after replay alarms 0
-AFTER 10k ms 39.75
+AFTER 10k ms 45.34
 after replay alarms 10000
-BEFORE 10k ms 35.54
+BEFORE 10k ms 37.59
 after replay alarms 10001
 Running Module05 anomalies
 site rows changed 3
@@ -159,13 +161,13 @@ report 350 matching groups
 (33, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
 (7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine')
 (15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
-3NF ms [58.505, 59.538, 58.675, 58.006, 66.313] median 58.675
-report ms [52.578, 53.442, 56.103, 59.345, 81.586] median 56.103
-update rows, ms before rollback 1 0.427
-update rows, ms before rollback 4000 3.288
+3NF ms [60.976, 73.248, 68.374, 66.609, 70.133] median 68.374
+report ms [62.601, 56.834, 56.505, 57.812, 57.598] median 57.598
+update rows, ms before rollback 1 0.328
+update rows, ms before rollback 4000 2.72
 [('normalized (job + job_part + part + machine)', 4071424)]
 [('denormalized (report_jobpart)', 11091968)]
-DuckDB report ms [8.735, 8.697, 9.655, 8.07, 7.812]
+DuckDB report ms [7.701, 7.122, 7.909, 7.834, 6.325]
 dimensions 3500 matching groups
 (19, 0, 216, 'SCAN jp')
 (21, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
@@ -176,8 +178,8 @@ dimensions 3500 matching groups
 (53, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
 (6, 0, 216, 'SCAN report_jobpart')
 (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
-3NF ms [92.016, 98.993, 96.915, 95.534, 99.35] median 96.915
-report ms [57.056, 57.212, 61.422, 62.431, 58.344] median 58.344
+3NF ms [98.929, 112.762, 112.822, 93.894, 143.489] median 112.762
+report ms [62.742, 65.154, 63.541, 58.602, 76.488] median 63.541
 report 350 matching groups
 (13, 0, 216, 'SCAN jp')
 (15, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
@@ -186,13 +188,14 @@ report 350 matching groups
 (33, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
 (7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine')
 (15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
-3NF ms [64.874, 64.424, 63.906, 64.12, 67.762] median 64.424
-report ms [49.2, 48.519, 50.669, 50.365, 49.858] median 49.858
+3NF ms [72.606, 77.882, 74.405, 67.824, 68.246] median 72.606
+report ms [53.783, 68.187, 52.301, 56.845, 50.511] median 53.783
 Running Module05 drop
 [(7, 0, 224, 'SCAN report_jobpart USING INDEX ix_report_machine'), (15, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
-350 722610.0 59.713
+350 722610.0 53.114
 [(6, 0, 216, 'SCAN report_jobpart'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
-350 722610.0 38.475
+All 350 groups match after dropping the index.
+350 722610.0 39.275
 Running Module06a prepare
 history rows: 2000000
 csv bytes   : 10805002
@@ -201,9 +204,9 @@ parquet rows: 2000000
 parquet MB  : 2.32
 Running Module06a race
 dashboard 350 equal groups ('cnc-01', 'Bielefeld', 'tech-0', 59850.0)
-dashboard  sqlite  1373.1 ms [1278.6-1458.7]   duckdb   20.3 ms [17.1-28.0]     67.6x
+dashboard  sqlite  1550.8 ms [1419.9-1590.8]   duckdb   21.1 ms [15.2-54.9]     73.5x
 monthly 1500 equal groups ('2026-01', 'cnc-01', 1780, 18690.0)
-monthly    sqlite  1695.8 ms [1635.4-1913.8]   duckdb   21.3 ms [16.0-27.2]     79.5x
+monthly    sqlite  1820.2 ms [1752.8-1938.3]   duckdb   17.2 ms [16.4-20.2]    105.7x
 Running Module06a plan
 ┌─────────────────────────────────────┐
 │┌───────────────────────────────────┐│
@@ -213,7 +216,7 @@ Running Module06a plan
      EXPLAIN ANALYZE     SELECT machine_id, site, technician, SUM(part_price) AS cost     FROM read_parquet(?)     GROUP BY machine_id, site, technician 
 ┌────────────────────────────────────────────────┐
 │┌──────────────────────────────────────────────┐│
-││              Total Time: 0.0223s             ││
+││              Total Time: 0.0197s             ││
 │└──────────────────────────────────────────────┘│
 └────────────────────────────────────────────────┘
 ┌───────────────────────────┐
@@ -239,7 +242,7 @@ Running Module06a plan
 │                           │
 │                           │
 │          350 rows         │
-│           0.10s           │
+│           0.09s           │
 └─────────────┬─────────────┘
 ┌─────────────┴─────────────┐
 │         PROJECTION        │
@@ -275,35 +278,35 @@ Running Module06a plan
 │                           │
 │                           │
 │       2,000,000 rows      │
-│           0.04s           │
+│           0.03s           │
 └───────────────────────────┘
 
 Running Module06a boundary
-inserts sqlite      1.3 ms | duckdb   1068.4 ms
-lookups sqlite      1.3 ms | duckdb    491.8 ms
-sqlite3 batch ms 0.49
-duckdb batch ms 459.66
+inserts sqlite      1.4 ms | duckdb   1289.9 ms
+lookups sqlite      1.5 ms | duckdb    594.3 ms
+sqlite3 batch ms 0.51
+duckdb batch ms 622.85
 Running Module06a json_read
-[('Fanuc', 'cnc-02', 420000.0), ('Siemens', 'cnc-01', 420000.0), ('Siemens', 'cnc-03', 420000.0)]
+[('Siemens', 'cnc-01', 420000.0), ('Siemens', 'cnc-03', 420000.0), ('Fanuc', 'cnc-02', 420000.0)]
 Running Module06a stretch
 [(6, 0, 216, 'SCAN report_history'), (8, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
 SQLite (2000000, 21000000.0) 112685056
 report_history.parquet 2323412 (2000000, 21000000.0)
 [(0, '2026-01-01', '2028-06-27'), (1, '2026-01-01', '2028-06-27'), (2, '2026-01-01', '2028-06-27'), (3, '2026-01-01', '2028-06-27'), (4, '2026-01-01', '2028-06-27')]
-1 groups, median ms 2.01
-350 groups, median ms 12.77
-sorted.parquet 4450325 (2000000, 21000000.0)
+1 groups, median ms 3.59
+350 groups, median ms 16.79
+sorted.parquet 4592453 (2000000, 21000000.0)
 [(0, '2026-01-01', '2026-02-25'), (1, '2026-02-25', '2026-04-22'), (2, '2026-04-22', '2026-06-16'), (3, '2026-06-16', '2026-08-12'), (4, '2026-08-12', '2026-10-07')]
-1 groups, median ms 1.45
-350 groups, median ms 13.09
+1 groups, median ms 1.75
+350 groups, median ms 15.84
 report_zstd.parquet 1367276 (2000000, 21000000.0)
 [(0, '2026-01-01', '2028-06-27'), (1, '2026-01-01', '2028-06-27'), (2, '2026-01-01', '2028-06-27'), (3, '2026-01-01', '2028-06-27'), (4, '2026-01-01', '2028-06-27')]
-1 groups, median ms 2.2
-350 groups, median ms 13.2
+1 groups, median ms 3.46
+350 groups, median ms 15.63
 Running Module06a refresh --check
-SQLite (2000000, 21000000.0) Parquet (2000000, 21000000.0) bytes 2464511 ms 4337
+SQLite (2000000, 21000000.0) Parquet (2000000, 21000000.0) bytes 2464511 ms 5318
 Running Module06a refresh --check
-SQLite (2000000, 21000000.0) Parquet (2000000, 21000000.0) bytes 2464511 ms 4899
+SQLite (2000000, 21000000.0) Parquet (2000000, 21000000.0) bytes 2464511 ms 4917
 Running Module06b json_bench
 -- a path behaves like a column (first five rows)
 ('cnc-01', 'Siemens')
@@ -328,8 +331,9 @@ Running Module06b json_bench
 Both expressions returned 334 matching devices.
 Invalid JSON rejected CHECK constraint failed: json_valid(meta)
 Running Module06b kv_compare
-shelve  set=   0.167s get=   0.082s
-sqlite  set=   0.025s get=   0.096s
+Verified 20000 matching session records.
+shelve  set=   0.324s get=   0.101s
+sqlite  set=   0.025s get=   0.103s
 Running Module06b writers
 SQLite
 second session sees (0,)
@@ -337,15 +341,16 @@ blocked database is locked
 two committed increments (2,)
 stale replacement 2 + two intended increments -> (3,)
 Running Module07 verify
-scheduled, observed, late (336776, 328521, 72914) changes 336792 ms 1941
-scheduled, observed, late (336776, 328521, 72914) changes 0 ms 1438
+scheduled, observed, late (336776, 328521, 72914) changes 336792 ms 2027
+scheduled, observed, late (336776, 328521, 72914) changes 0 ms 1362
 SQLite 3.55.0 bytes 13783040
 before [(7, 0, 216, 'SCAN departure'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY'), (64, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
-median ms 17.872 [18.113, 17.55, 17.132, 17.587, 17.872, 17.46, 18.041, 20.782, 18.199]
+median ms 20.843 [20.653, 21.55, 63.226, 54.592, 19.822, 19.966, 20.843, 21.616, 19.102]
 top hour (17, 773, 745, 28, 368, 49.4)
 after [(8, 0, 62, 'SEARCH departure USING INDEX ix_shift (origin=? AND month=?)'), (59, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
-median ms 0.913 [0.901, 0.974, 0.913, 0.894, 0.867, 0.998, 0.92, 0.976, 0.901]
+median ms 0.92 [0.915, 3.806, 0.907, 0.927, 0.888, 3.844, 0.92, 0.893, 1.438]
 top hour (17, 773, 745, 28, 368, 49.4)
+At Newark, 17:00 leads by at least 16 even with missing outcomes. JFK and empty state passed.
 36 airport-month comparisons passed
 toy naive [('A',), ('B',)] bound []
 rejected [(4, "invalid literal for int() with base 10: 'abc'"), (5, 'FOREIGN KEY constraint failed'), (6, 'CHECK constraint failed: hour BETWEEN 0 AND 23'), (7, 'not enough values to unpack (expected 5, got 0)')]
@@ -353,6 +358,6 @@ boundary, null denominator, missing field, FK and hour checks passed
 Running Module07 app
 ShiftScope.html ready
 Running Module07 check_snapshot
-Truncated and malformed input both preserved the previous snapshot.
+Two invalid flight batches and six invalid airline files preserved the previous snapshot.
 All 144 filter combinations in the offline snapshot match SQL.
 27 runs passed.

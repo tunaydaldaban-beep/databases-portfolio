@@ -10,7 +10,7 @@ I ran the audit and tests on my own Windows computer. All 25 tests passed, and t
 The hardest part was translating what I wanted into precise instructions. A rule can sound obvious in everyday language but still need several constraints in the database. Understanding how primary keys, foreign keys and validation work together required careful attention.
 
 ## Exploration and show stoppers
-One important lesson from the examples is that a query can run successfully and still produce an incomplete or misleading result. The parts query showed this by leaving out a maintenance job and returning another one twice. This demonstrates why checking the output matters as much as checking whether the code runs.
+One important lesson from the examples is that a query can run successfully and still produce an incomplete or misleading result. The parts query showed this by leaving out a maintenance job and returning another one twice. A total row count alone could easily hide those two errors.
 
 ## Interaction with peers and instructors
 I discussed the module with my groupmate, Isa Babayev. We talked about our general understanding and had similar impressions about the difficulty of expressing instructions clearly. Our conversation was brief, and we did not carry out a detailed review of each other's queries or diagrams.
@@ -19,4 +19,4 @@ I discussed the module with my groupmate, Isa Babayev. We talked about our gener
 I used ChatGPT to help prepare the scripts, diagrams and explanations. I then ran the audit and automated tests locally. These checked examples such as duplicate records, missing references and invalid prices. The successful results provided evidence that the tested rules worked, although passing tests alone does not prove that every possible situation is covered.
 
 ## Help and extra work
-ChatGPT helped with the organizing my comments into this reflection. I also ran the optional EER inheritance examples, which compared a single-table design with separate subtype tables.
+ChatGPT helped me organise my notes for this reflection. I also ran the optional EER inheritance examples, which compared a single-table design with separate subtype tables.

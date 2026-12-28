@@ -4,14 +4,14 @@
 
 ## Index
 
-Filter Newark in July with at least 100 observed delays per hour. The same 336,776-row in-memory copy, warm-up and nine fully fetched executions produced identical sorted results.
+The [query](../queries.sql) ranks scheduled hours by late departures. For Newark in July the minimum is 100 flights with a recorded delay per hour, including flights that left early or on time. Both tests used the same 336,776-row in-memory copy. Each started with one untimed fetch and measured nine more. The full rankings matched.
 
 | Stage | SQLite plan | Median |
 |---|---|---:|
-| Before | SCAN departure, temp trees for grouping and ordering | 19.395 ms |
-| After | SEARCH departure USING INDEX ix_shift (origin=? AND month=?), temp tree for ordering | 1.059 ms |
+| Before | SCAN departure, temp trees for grouping and ordering | 20.843 ms |
+| After | SEARCH departure USING INDEX ix_shift (origin=? AND month=?), temp tree for ordering | 0.920 ms |
 
-The index groups matching hours together. The final ordering still depends on aggregate counts. These are warm local timings. A separate CSV recount matched all 36 airport/month combinations. Newark 17:00 had 368 delayed of 745 known, with 28 missing out of 773 scheduled.
+The index groups matching hours together. The final ordering still depends on aggregate counts. These are warm local timings. A separate CSV recount matched all 36 airport/month combinations. At Newark, 368 of the 745 departures with a recorded delay in the 17:00 hour were late. Another 28 had no delay data. Even if every other eligible hour counted all its unknowns as late, the strongest challenger would have 352. The [verification script](../verify.py) checks the resulting 16-flight margin.
 
 ## Injection
 
@@ -19,20 +19,18 @@ An isolated two-row label table compared `"SELECT name FROM label WHERE name='"+
 
 ## Integrity
 
-A missing carrier reference failed the FK. Hour 24 failed CHECK. Non-numeric and short rows were reported by source position. The production loader rolls back an invalid batch. The test fixture retained 14, 15 and NULL minutes, yielding 0, 1 and NULL. This gives one late flight out of two observed, or 50%. Missing observations cannot be assumed punctual or cancelled.
+The database rejected carrier `XX` because it had no matching airline. The hour check rejected `24`. The loader reported the row numbers of the malformed delay and the short row. In a separate three-row test, delays of 14, 15 and NULL minutes gave late flags of 0, 1 and NULL. That gives one late flight out of two observed, or 50%. A missing delay alone cannot tell us whether the flight was punctual or cancelled.
 
-[Snapshot tests](../check_snapshot.py) use a disposable database. One input ends early and another contains a malformed delay. In both cases the earlier delay and airline record survived the transaction. The same script compares all 144 dashboard filter combinations to SQL after generation.
+The [snapshot tests](../check_snapshot.py) start with a known flight and 16 existing airlines. A short batch, a malformed delay and six invalid airline files all leave the original rows intact. The same script checks 144 dashboard filter combinations against SQL. See the [latest run](../../verification.txt) for these checks.
 
 ## AI verification log
 
-AI assistance covered implementation, tests and documentation. The checks below document design alternatives evaluated during development.
-
-| Draft idea | Failure risk | Revision | Evidence |
+| ChatGPT draft | Problem | Change | Check |
 |---|---|---|---|
-| Divide late departures by all scheduled flights | Unknown delays depress the rate | Divide by COUNT(late) | Three-row fixture gives 50% instead of 33.3% |
-| Compare only the first result after indexing | Lower ranks could silently change | Compare every row and independently recount | 36 airport/month checks |
-| Use a source row number as a permanent flight ID | Reordering the file changes identity | Limit it to the pinned snapshot and reject incomplete input | Replaying the same extract changed zero rows. Reordered releases require a rebuild. |
+| Read airline rows after skipping the first line | A wrong header or an incomplete file could pass when old carrier rows existed | Validate the header, names and all 16 codes before writing | Six invalid airline files leave the database unchanged |
+| Compare totals after loading the same extract twice | An update can rewrite rows without changing the totals | Check the connection’s change count on replay | 336,792 inserts on the first load, zero writes on the second |
+| Check that the dashboard contains 36 datasets | Counting alone cannot confirm which airport and month each key represents | Compare the complete key set with the three airports and twelve months | All 36 keys and 144 filtered tables match the expected results |
 
 ## Size
 
-16 carriers and 336,776 departures took 13,783,040 bytes including the index. First import 1,951 ms, repeat 1,474 ms. Of 328,521 measured departures, 72,914 were late. The 8,255 unknowns remain visible. A historical frequency cannot establish the best staffing level today.
+16 carriers and 336,776 departures took 13,783,040 bytes including the index. The first import took 2,027 ms and the repeat took 1,362 ms. Of 328,521 measured departures, 72,914 were late. The 8,255 unknowns remain visible. A historical frequency cannot establish the best staffing level today.

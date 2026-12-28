@@ -18,6 +18,8 @@ with shelve.open(str(here / "shelf_store"), flag="n") as db:
     for i in range(N):
         _ = db[f"session-{i}"]
     t_get = time.perf_counter() - t0
+    assert len(db) == N
+    stored = {key: db[key] for key in db}
 
 conn = sqlite3.connect(here / "sessions.db")
 conn.execute("CREATE TABLE IF NOT EXISTS session(k TEXT PRIMARY KEY, v TEXT)")
@@ -33,6 +35,10 @@ t0 = time.perf_counter()
 for i in range(N):
     conn.execute("SELECT v FROM session WHERE k = ?", (f"session-{i}",)).fetchone()
 sq_get = time.perf_counter() - t0
+# Verify the complete result outside the timed sections.
+assert dict(conn.execute("SELECT k,v FROM session")) == stored
+conn.close()
+print(f"Verified {N} matching session records.")
 
 print(f"shelve  set={t_set:8.3f}s get={t_get:8.3f}s")
 print(f"sqlite  set={sq_set:8.3f}s get={sq_get:8.3f}s")

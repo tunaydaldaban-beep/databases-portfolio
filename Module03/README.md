@@ -10,9 +10,9 @@ My relational-algebra practice is recorded, including guided examples, my own at
 
 I discussed the module with Isa. The [comparison of our published plans](comparison.md) records what changed across the two SQLite versions.
 
-## Start here: one claim, one proof
+## What changed after indexing?
 
-> An index can make a selective query much faster, but can make a broad aggregate query slower. The query plan helps explain what changed.
+In the recorded run, the date index cut a single-day lookup from 3.505 ms to 0.146 ms. Adding the order-line index alongside it pushed the annual dashboard from a baseline of 192.272 ms to 868.982 ms.
 
 Open [benchmark.md](benchmark.md):
 
@@ -34,8 +34,6 @@ These results show why index decisions should be checked against both query plan
 | SQL clause order and setup curiosities | [sql-notes.md](sql-notes.md) |
 | Plan safari, covering index and optional query rewrites | [extra-plans.md](extra-plans.md) |
 | Personal learning reflection | [ref03.md](../Reflections/ref03.md) |
-
-The predictions in predictions.md were supplied by AI. They are not presented as independent student predictions.
 
 ## Run from the repository root
 

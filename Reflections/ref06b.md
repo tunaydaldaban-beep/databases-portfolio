@@ -2,7 +2,7 @@
 
 ## Take-away
 
-A flexible vendor document, a session lookup and a shared counter need different guarantees.
+Two writers can both commit and still lose an increment. The important detail is whether the second writer uses the current value or an old copy.
 
 ## What was good?
 
@@ -10,15 +10,15 @@ The two-connection trial distinguishes an invisible uncommitted write from a blo
 
 ## What was difficult?
 
-An atomic increment reached two after retry. A stale replacement later lost a change even though both writers committed.
+The counter started at two. Each writer wanted to add one, yet the final value was three. One writer had calculated its replacement before the other committed. Updating the stored counter directly avoids that mistake.
 
 ## Exploration and show stoppers
 
-The faster shelve reads cost a second persistence mechanism. SQLite keeps filters and operating records together.
+The first benchmark favoured shelve for individual reads. SQLite still makes it easier to query saved filters across users and keep a single backup process.
 
 ## Interaction with peers and instructors
 
-The defence questions are self-review. A shared-server trial with another user would test network recovery.
+The test used two local connections. A useful next exercise with a partner would be to interrupt a server connection and check what the second user sees.
 
 ## How did you verify AI suggestions?
 

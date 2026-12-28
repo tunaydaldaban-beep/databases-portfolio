@@ -2,7 +2,13 @@
 
 [JSON plans](json.txt) · [20,000 sessions](kv.txt) · [Two writers](writers.txt) · [Project ticket](project-ticket.md) · [Reflection](../Reflections/ref06b.md)
 
-Run json_bench.py, kv_compare.py and writers.py separately. The measured concurrency test uses the workbook's SQLite fallback. No class PostgreSQL credentials or server results are assumed.
+The concurrency test uses the workbook’s two-connection SQLite exercise. Run these commands from the repository root.
+
+```sh
+uv run --frozen python Module06b/json_bench.py
+uv run --frozen python Module06b/kv_compare.py
+uv run --frozen python Module06b/writers.py
+```
 
 | Workload | Choice and evidence | Cost and failure |
 |---|---|---|
@@ -20,4 +26,6 @@ A second reader saw zero during the first uncommitted increment. The competing w
 
 ACID ties a batch and its constraints to a commit. A BASE-style replica could show an older total while converging. During a network partition a distributed service cannot promise both current linearizable reads and a response from every nonfailed node. Preserve the local transaction and label cached reports with their age.
 
-A document tolerates new vendor fields and needs explicit path checks. A key-value lookup avoids a schema for an opaque session. Relational keys prevent orphan machine readings and support joins across records. Spreadsheets would need separate coordination to enforce those checks. The measured session results replace a provisional speed-only choice of shelve. A smaller operational footprint wins here. These are self-review questions, with no attributed pod exchange.
+A document tolerates new vendor fields and needs explicit path checks. A key-value lookup avoids a schema for an opaque session. Relational keys prevent orphan machine readings and support joins across records. Spreadsheets would need separate coordination to enforce those checks. For the 20,000 sessions, both stores finished reads and writes in tens to hundreds of milliseconds. The script compares every stored value outside the timed loops. With SQLite a single query can count how many saved filters refer to a city. With `shelve` the application has to open and inspect the values. That difference and the simpler backup process outweigh the faster individual reads here. The timings depend on the local `shelve` backend.
+
+These are notes for a pod discussion. The measurements come from local tests.

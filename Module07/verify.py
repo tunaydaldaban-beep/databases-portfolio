@@ -3,7 +3,7 @@ import sqlite3, statistics, time, csv, gzip
 from collections import defaultdict
 
 first = build()
-second = build()
+second = build(require_unchanged=True)
 assert first == second == (336776, 328521, 72914)
 src = sqlite3.connect(DB)
 d = sqlite3.connect(":memory:")
@@ -29,6 +29,14 @@ for stage in ("before", "after"):
         samples.append(round(1000 * (time.perf_counter() - start), 3))
     print("median ms", statistics.median(samples), samples)
     print("top hour", result[0])
+# Test the claims used in the demo, including the strongest possible runner-up.
+assert expected[0] == (17, 773, 745, 28, 368, 49.4)
+assert max(row[4] + row[3] for row in expected[1:]) == 352 < expected[0][4]
+assert d.execute(QUERY, ("JFK", 7, 100)).fetchone() == (19, 764, 725, 39, 378, 52.1)
+assert d.execute(QUERY, ("EWR", 1, 1000)).fetchall() == []
+print(
+    "At Newark, 17:00 leads by at least 16 even with missing outcomes. JFK and empty state passed."
+)
 # Recount directly from the published source projection.
 counts = defaultdict(lambda: [0, 0, 0])
 with gzip.open(BASE / "departures.csv.gz", "rt") as f:

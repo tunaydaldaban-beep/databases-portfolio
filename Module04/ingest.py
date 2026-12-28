@@ -1,4 +1,5 @@
 import csv, sqlite3, sys
+from contextlib import closing
 from pathlib import Path
 from time import perf_counter
 
@@ -27,9 +28,37 @@ def reject(db, q):
     raise AssertionError(q)
 
 
+def check_corrections():
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.executescript(read("schema.sql"))
+        db.executemany(
+            "INSERT INTO sensor VALUES (?,?,?,?)",
+            [(1, "cnc", "temp_c", "degC"), (2, "cnc", "vib_rms", "mm/s")],
+        )
+        upsert = read("upsert.sql")
+        ts = "2026-03-01 10:00:00"
+        values = [(2.0, 1), (2.0, 3), (2.7, 3), (2.7, 3), (2.9, 3), (1.4, 3), (2.1, 3)]
+        db.executemany(upsert, [(2, ts, v, seconds) for v, seconds in values])
+        assert db.execute("SELECT value, interval_s FROM reading").fetchall() == [
+            (2.1, 3)
+        ]
+        changes = db.execute(
+            "SELECT old_value, new_value FROM audit ORDER BY audit_id"
+        ).fetchall()
+        assert changes == [(2.0, 2.7), (2.7, 2.9), (2.9, 1.4), (1.4, 2.1)]
+        db.executemany(upsert, [(1, ts, 1.0, 1), (1, ts, 3.0, 1)])
+        alarms = db.execute(
+            "SELECT sensor_id, value FROM alarm ORDER BY alarm_id"
+        ).fetchall()
+        assert alarms == [(2, 2.7), (2, 2.1)]
+        print("vibration corrections", changes, "alarms", alarms)
+
+
 def demo():
+    check_corrections()
     path = base / "edge.db"
-    path.chmod(0o600) if path.exists() else None
+    if path.exists():
+        path.chmod(0o600)
     db = sqlite3.connect(path)
     db.executescript(read("schema.sql"))
     db.executescript(
