@@ -19,8 +19,4 @@ I already knew a little about SQL and using databases with Python, but this exer
 
 ## How did I verify AI suggestions?
 
-I ran the generator, loader, analysis script and SQLite shell tour on my own computer. I reviewed all the checks and worked through the results to understand them, including the comparison between SQL results and independent CSV calculations and the time-boundary tests. When something was unclear, I used ChatGPT to help explain it.
-
-## AI assistance
-
-I used ChatGPT for support where I needed help. I ran the commands myself and reviewed their outputs. The personal observations in this reflection are my own, with AI assistance used to express them in English.
+I ran the generator, loader, analysis script and SQLite shell tour myself, and reviewed the checks, including the SQL and independent CSV comparison and the time-boundary tests. ChatGPT helped explain unclear points and express my own observations in English.
